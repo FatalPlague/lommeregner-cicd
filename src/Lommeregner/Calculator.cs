@@ -6,7 +6,7 @@ namespace Lommeregner;
 /// <remarks>
 /// Klassen indeholder KUN regnelogik og ingen Console-kald (input/output).
 /// Det gør den let at unit-teste: en test kan kalde metoderne direkte
-/// og sammenligne resultatet med den forventede værdi.
+/// og sammenligne resultatet med den forventede værdi. --test!!
 /// </remarks>
 public class Calculator
 {
