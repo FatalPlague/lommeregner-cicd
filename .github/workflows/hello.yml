@@ -33,6 +33,8 @@ jobs:
             
             # viser hvilke .NET SDK'er og Docker-version der er installeret på runneren
             - name: Vis .NET SDK'er og Docker-version
-              run: uname -a
+              run: |
+                dotnet --list-sdks
+                docker --version
 
 
