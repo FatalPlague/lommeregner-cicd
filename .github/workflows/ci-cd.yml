@@ -57,7 +57,7 @@ jobs:
           # Image-navne skal være med små bogstaver. ${VAR,,} er bash-syntaks 
           # for "lav om til små bogstaver". Fx: ghcr.io/brugernavn/lommeregner-cicd
           - name: define image name
-            run: echo "IMAGE=gchr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+            run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
           - name: build docker image
             run: docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
