@@ -1,0 +1,38 @@
+# =====================================================
+# CI/CD-pipeline for Lommeregner (github Actios)
+#
+# CI (Continuous Integreation):
+#   Bygger koden og kører alle unit tests ved hver ændring.
+# CD (Continuous Delivery):
+#   Bygger et Docker-image, røgtester det og udgiver det til GitHub Container Registry (ghcr.io)
+# =====================================================
+name: CI/CD
+
+# --------- Hvornår skal pipelinen køre? ----------
+on:
+    push:
+    workflow_dispatch:
+
+jobs:
+    # JOB 1
+    build-and-test:
+        name: Byg og test
+        runs-on: ubuntu-latest
+        steps:
+            # hej fra GitHub Actions
+            - name: Hej
+              run: echo "Hej fra GitHub Actions!"
+
+            # udksriver repo navn, branch, commit-sha og hvem der udløste kørslen
+            - name: Udskriv info
+              run: |
+                echo "repo: ${{ github.repository}}"
+                echo "branch: ${{ github.ref_name}}"
+                echo "commit-shar: ${{ github.sha}}"
+                echo "udløst af: ${{ github.actor}}"
+            
+            # viser hvilke .NET SDK'er og Docker-version der er installeret på runneren
+            - name: Vis .NET SDK'er og Docker-version
+              run: uname -a
+
+
