@@ -64,7 +64,7 @@ jobs:
 
           - name: smoketest
             run: |
-              RESULT=$(DOCKER RUN --RM "$IMAGE:${{ github.sha }}" 2 + 3)
+              RESULT=$(docker run --rm "$IMAGE:${{ github.sha }}" 2 + 3)
               echo "Resultat fra containeren: $RESULT"
               if [ "$RESULT" != "5" ]; then
                 echo "Smoketest fejlede: forventede 5"
