@@ -35,7 +35,7 @@ var calculator = new Calculator();
 switch (args[1])
 {
     case "+":
-        Console.WriteLine(calculator.Subtract(a, b));
+        Console.WriteLine(calculator.Add(a, b));
         return 0;
     case "-":
         Console.WriteLine(calculator.Subtract(a, b));
