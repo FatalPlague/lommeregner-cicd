@@ -51,7 +51,8 @@ public class CalculatorTests
     [Theory]
     [InlineData(10, 4, 6)]
     [InlineData(3, 8, -5)]
-    [InlineData(-2,-2, 0)]
+    [InlineData(-2, -2, 0)]
+    [InlineData(10, 1, 9)]
 
     public void Subtract_ForskelligeTal_ReturnererKorrektDifferens(int a, int b, int forventet)
     {
